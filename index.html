@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111318"><title>SANDESH AI</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="brand-mark">S</div><div><b>SANDESH</b><span>AI STUDIO</span></div></div>
+    <button class="new-chat" id="newChat"><span>＋</span> New chat <kbd>⌘ K</kbd></button>
+    <div class="side-label">YOUR SPACE <button id="searchToggle" class="search-toggle">⌕</button></div><input id="historySearch" class="history-search" placeholder="Find a conversation…" hidden>
+    <div class="history" id="history"></div>
+    <div class="sidebar-bottom">
+      <div class="plan-card"><div class="plan-icon">✦</div><div><b>Think bigger.</b><small>Your ideas start here.</small></div></div>
+      <button class="side-action" id="themeToggle"><span>◐</span> Switch appearance <span class="side-hint">Dark</span></button>
+      <div class="profile"><div class="avatar">S</div><div><b>Sandesh AI</b><small>Personal workspace</small></div><span class="dots">•••</span></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="icon-btn mobile-menu" id="menuBtn" aria-label="Open menu">☰</button>
+      <div class="model-pill"><span class="spark">✳</span><select id="modelSelect" aria-label="AI model"><option value="gpt-5">Sandesh Genius</option><option value="gpt-5-mini">Sandesh Fast</option></select></div>
+      <div class="top-actions"><span class="status"><i></i> READY TO THINK</span><button class="icon-btn" id="exportBtn" title="Export conversation">↧</button><button class="icon-btn" id="settingsOpen" title="Settings">⚙</button><button class="icon-btn" id="pinBtn" title="Pin or unpin chat">☆</button><button class="icon-btn" id="clearBtn" title="Clear conversation">↺</button></div>
+    </header>
+
+    <section class="conversation" id="conversation">
+      <div class="welcome" id="welcome">
+        <div class="welcome-orb"><div class="orb-core">✳</div><i class="orbit o1"></i><i class="orbit o2"></i></div>
+        <div class="eyebrow">YOUR CREATIVE THINKING PARTNER</div>
+        <h1>Big ideas start<br><em>with a question.</em></h1>
+        <p>I'm Sandesh. Let's explore, create, solve and build something brilliant.</p>
+        <div class="quick-tools"><button data-tool="Explain this simply, with an example: ">✦ Explain</button><button data-tool="Help me brainstorm 10 creative ideas about: ">✧ Brainstorm</button><button data-tool="Create a step-by-step plan for: ">☷ Make a plan</button><button data-tool="Review and improve this: ">⌘ Improve</button></div>
+        <div class="suggestions">
+          <button class="suggestion" data-prompt="Give me 5 original ideas for an amazing weekend project."><span>✧</span><b>Dream up ideas</b><small>Find a fresh direction</small><span class="go">↗</span></button>
+          <button class="suggestion" data-prompt="Teach me something fascinating about space in a fun and clear way."><span>◎</span><b>Learn something</b><small>Explore a new topic</small><span class="go">↗</span></button>
+          <button class="suggestion" data-prompt="Help me plan and build a simple but impressive website."><span>⌘</span><b>Build a project</b><small>Turn ideas into reality</small><span class="go">↗</span></button>
+          <button class="suggestion" data-prompt="Help me solve a tricky problem. First show me how to think about it."><span>◇</span><b>Solve a problem</b><small>Think it through together</small><span class="go">↗</span></button>
+        </div>
+      </div>
+      <div class="messages" id="messages"></div>
+    </section>
+
+    <footer class="composer-wrap">
+      <div class="attachment-preview" id="attachmentPreview"></div>
+      <form class="composer" id="chatForm">
+        <input type="file" id="fileInput" accept="image/png,image/jpeg,image/webp,image/gif,.txt,.md,.csv,.json" hidden>
+        <button type="button" class="attach-btn" id="attachBtn" title="Attach an image or text file">＋</button>
+        <textarea id="prompt" rows="1" placeholder="Ask Sandesh anything..." aria-label="Message Sandesh AI"></textarea>
+        <div class="composer-tools"><span class="hint">✳ Sandesh Genius · Shift + Enter for a new line</span><span class="composer-actions"><button type="button" class="voice-btn" id="voiceBtn" title="Voice input">⌁</button><button type="button" class="voice-btn" id="stopBtn" title="Stop generating" hidden>■</button><button class="send-btn" id="sendBtn" type="submit" aria-label="Send message">↑</button></span></div>
+      </form>
+      <div class="disclaimer">Sandesh AI can make mistakes. Check important information.</div>
+    </footer>
+  </main>
+</div>
+<div class="modal" id="settingsModal" hidden><section class="settings-card"><button id="settingsClose" class="close-modal">×</button><div class="eyebrow">MAKE IT YOURS</div><h2>Settings</h2><label>Appearance<select id="settingsTheme"><option value="dark">Dark</option><option value="light">Light</option></select></label><label>AI model<select id="settingsModel"><option value="gpt-5">Sandesh Genius · GPT-5</option><option value="gpt-5-mini">Sandesh Fast · GPT-5 mini</option></select></label><label>Response style<select id="responseStyle"><option value="balanced">Balanced</option><option value="concise">Short and concise</option><option value="detailed">Detailed</option><option value="creative">Creative</option><option value="step">Step by step</option></select></label><label>Reply language<select id="replyLanguage"><option value="auto">Automatic</option><option value="English">English</option><option value="Dutch">Dutch</option><option value="Spanish">Spanish</option><option value="French">French</option><option value="German">German</option></select></label><label>Custom instructions<textarea id="customInstructions" rows="3" placeholder="Tell Sandesh how you want it to respond…"></textarea></label><p>Your API key stays on the server. Chat history is saved in this browser.</p></section></div>
+<script src="/app.js"></script>
+</body></html>
